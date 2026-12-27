@@ -22,7 +22,7 @@ Sahih al-Bukhari, Sultaniyya edition, original Bulaq printing, part 1, pages 6 t
 | Second reading of all 88 lines, enlarged, against the scan | **208 wrong marks against 4,098 in the first draft, about 5%** |
 | Third reading of 8 random lines, enlarged further (about 390 marks) | 1 more wrong mark |
 
-Most of the wrong marks (160) were usual in Arabic but **not printed** here; the other 48 were printed marks left out. The comparison found none of them: it cannot see a vowel that is correct Arabic but absent from the page.
+Most of the wrong marks (160) were usual in Arabic but **not printed** here; the other 48 were printed marks left out. The comparison pointed to only one of them (8:19), which was first dismissed by mistake. It cannot see a vowel that is correct Arabic but absent from the page.
 
 All of these are corrected. The second reading began with 20 random lines, which suggested 3%; the other 68 lines had 5.5%. A small sample was too optimistic. Four hamza spellings were also corrected (7:9, 8:9, 9:14, 10:13).
 
