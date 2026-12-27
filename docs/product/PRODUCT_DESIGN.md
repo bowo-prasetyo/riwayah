@@ -6,11 +6,13 @@
 **Hosting:** GitHub Pages  
 **Architecture:** Static, client-side, offline-first web application  
 **Backend:** None  
-**Initial language:** English interface with original Arabic Hadith texts  
-**Planned languages:** Arabic, English, Indonesian and Japanese  
+**First release:** One collection, Sahih al-Bukhari, in Arabic with an English interface (Section 2.1)  
+**Planned interface languages:** Arabic, English, Indonesian and Japanese  
 **License strategy:** Open-source software license, with independent licensing and attribution for every dataset.
 
 **Tagline:** Read. Search. Compare. Understand.
+
+**Status:** Design. Nothing is implemented yet. Decisions and open questions are listed in Section 19.
 
 ---
 
@@ -35,18 +37,44 @@ Riwayah is not intended to replace traditional Hadith scholarship, printed editi
 7. **Offline capability:** Core functionality must work without an internet connection after the application and datasets are available locally.
 8. **Accessibility:** Support different languages, screen sizes, reading preferences, and assistive technologies.
 
+## 1.2 The name
+
+*Riwayah* means "narration" or "transmission". Ayah uses the same word for something narrower: the transmission of a Qur'an reading, such as Hafs 'an Asim. The name fits both, but readers may meet it in both applications. The "About" page therefore explains in one line what it means here.
+
 # 2. Product Scope
 
-Riwayah will combine six primary capabilities:
+Riwayah is planned as six capabilities:
 
-1. Hadith Library
-2. Advanced Hadith Search
-3. Hadith Comparison
-4. Isnad Explorer
-5. Scholarly Assessment and References
-6. Personal Study Workspace
+| Capability | Release | Condition |
+|---|---|---|
+| Hadith Library | First | A text that meets Section 9.2 |
+| Hadith Search | First | None |
+| Personal Study Workspace | First | None |
+| Scholarly Assessments | Later | Attributed data with settled rights |
+| Hadith Comparison | Later | A second collection, and relationships that a person has reviewed |
+| Isnad Explorer | Later | Narrator identities that a person has reviewed |
 
-The application should be useful to ordinary readers, students, teachers, and researchers without requiring advanced technical knowledge.
+The later capabilities are not scheduled. Each starts only when its data meets its condition. A polished view of uncertain data would look more authoritative than it is.
+
+## 2.1 First release
+
+The first public release contains:
+
+- One collection, Sahih al-Bukhari, in Arabic. It may begin with some of its books, if the application states which.
+- Navigation by book, chapter and reference number.
+- Arabic search.
+- The source and review status of the text.
+- Bookmarks and notes, with export and import.
+- Reading position and display settings.
+- Everything above without an internet connection.
+
+It has no translation, gradings, comparison, narrator pages or isnad diagrams.
+
+## 2.2 Audience
+
+No complete English translation of Sahih al-Bukhari that may be freely redistributed has been identified. Until one is found, or permission is given, the first release serves mainly people who read Arabic: students, teachers and researchers. The interface must say so rather than suggest that a translation is missing by mistake.
+
+The long-term aim remains to serve ordinary readers, students, teachers and researchers without requiring technical knowledge. A translation is what opens Riwayah to most readers, so looking for one continues alongside development.
 
 # 3. Functional Requirements
 
@@ -60,9 +88,10 @@ Collection → Book → Chapter → Hadith
 
 ### Initial collections
 
-The initial roadmap includes:
+The first collection is Sahih al-Bukhari (صحيح البخاري). Section 7.1 gives the reasons.
 
-- Sahih al-Bukhari (صحيح البخاري)
+Candidates after it, in no fixed order:
+
 - Sahih Muslim (صحيح مسلم)
 - Sunan Abi Dawud (سنن أبي داود)
 - Jami' at-Tirmidhi (جامع الترمذي)
@@ -78,14 +107,13 @@ Additional collections may be introduced in subsequent releases:
 - Al-Adab al-Mufrad (الأدب المفرد)
 - Bulugh al-Maram (بلوغ المرام)
 
-The initial implementation should start with one carefully verified collection rather than importing every available dataset immediately.
+A collection is added only when its own text meets Section 9.2. Collections are never imported in bulk.
 
 ### Hadith reading interface
 
-Each Hadith page should provide:
+Each Hadith page should provide the following. In the first release, these are the Arabic text, the collection, book, chapter and reference number, the source edition and the review status.
 
 - Original Arabic text with tashkeel.
-- Arabic text without tashkeel, when available.
 - Translation, when legally reusable.
 - Collection name.
 - Book and chapter.
@@ -93,7 +121,7 @@ Each Hadith page should provide:
 - Narrator information, when available.
 - Isnad and matn separation, when supported by the source.
 - Scholarly grading and its attribution, when available.
-- Source edition and provenance.
+- Source edition, provenance and review status.
 - Related narrations, when verified.
 
 ### Reading preferences
@@ -109,11 +137,11 @@ Users should be able to:
 - Copy Hadith references.
 - Navigate between adjacent Hadiths.
 
-Disabling tashkeel in the interface must never modify the original stored text.
+Hiding tashkeel changes only what is displayed, never the stored text. Copied references name the edition whose numbering they use.
 
-## 3.2 Advanced Hadith Search
+## 3.2 Hadith Search
 
-Search should support Arabic and translated text.
+The first release searches the Arabic text and reference numbers. Search in translations, by narrator and by assessment follows when that data exists.
 
 ### Search capabilities
 
@@ -147,11 +175,15 @@ The search engine should distinguish exact textual matches from normalized match
 
 ### Search implementation
 
-Use a prebuilt inverted index for larger datasets, with IndexedDB for persistent local indexes and Web Workers for background search.
+Start with a scan of the text in memory, as in Ayah, without an index or a search library. For scale: a fully vowelled text of Sahih al-Bukhari is about 7.5 MB, or 1.3 MB compressed, against 1.7 MB for Ayah's Qur'an files.
+
+Measure this on a low-end phone. If it is too slow, first move the scan to a Web Worker. Build an inverted index only if that is not enough, or when several collections make it necessary.
 
 The search engine must not require a remote search service.
 
 ## 3.3 Hadith Comparison
+
+**Later release.** Needs a second verified collection and reviewed relationships.
 
 This feature allows users to examine related narrations across different collections.
 
@@ -184,9 +216,11 @@ Suggested classifications:
 
 The application must not automatically declare two narrations identical merely because their meanings are similar.
 
-Automatically generated similarity suggestions must be clearly labeled as unverified.
+Automatically generated similarity suggestions must be clearly labeled as unverified. The absence of a link must never be presented as proof that a narration is not found elsewhere.
 
 ## 3.4 Isnad Explorer
+
+**Later release.** Needs reviewed narrator identities. Many narrators share a name or appear only as "his father", so automatic identification makes mistakes that a diagram would hide.
 
 Isnad Explorer provides an interactive visualization of Hadith transmission chains.
 
@@ -219,9 +253,13 @@ Riwayah must not independently determine narrator reliability, continuity of tra
 
 It should display documented scholarly information and identify the scholar and source responsible for each assessment.
 
+An uncertain identification must look uncertain in the diagram itself, not only in a note.
+
 Incomplete chains must be identified as incomplete rather than visually implying that missing information is known.
 
 ## 3.5 Scholarly Assessments and References
+
+**Later release.** Modern assessments can be protected by copyright, so their rights must be settled first.
 
 Riwayah should preserve the distinction between different kinds of Hadith classifications.
 
@@ -251,29 +289,40 @@ Different scholarly opinions must be displayed independently.
 
 The application must not silently select one assessment as universally authoritative.
 
+An assessment of one chain of transmission ("its isnad is weak") must not be shown as an assessment of the Hadith.
+
 ## 3.6 Personal Study Workspace
 
 Users can organize their own research without creating accounts.
 
 ### Features
 
+First release:
+
 - Bookmarks.
 - Personal notes.
+- Last reading position.
+- Export and import of bookmarks and notes.
+
+Later:
+
 - Custom Hadith collections.
-- Reading history.
+- Reading history, off until the reader starts it, because a dated list of what someone reads is sensitive.
 - Reading progress.
-- Recently viewed Hadiths.
-- Export and import of personal data.
 
-### Storage
+### Rules
 
-Use IndexedDB for persistent local data.
+These follow Ayah's notebook, which has already solved the same problems:
 
-Personal notes and bookmarks must remain on the user's device.
-
-The application must provide an export format that allows users to back up and restore their data.
-
-No personal study information should be transmitted to a remote server.
+- Export and import ship in the same release as bookmarks and notes, because browsers can delete stored data without warning.
+- Bookmarks and notes are stored in IndexedDB, and refer to a Hadith by its permanent identifier (Section 6.1).
+- An export is one readable JSON file with a format name, a version and the identifiers it uses.
+- An import only adds. It is refused as a whole if any part of it is not understood.
+- Two tabs never overwrite each other unseen.
+- Notes are always shown as text, never as HTML.
+- The application reminds the reader to export notes that have no copy.
+- No personal study information is transmitted to a server.
+- The application says that notes are not encrypted and that other websites at the same address can read them (Section 5.6).
 
 # 4. User Interface and Experience
 
@@ -291,32 +340,30 @@ Shared characteristics:
 - Consistent navigation patterns.
 - Accessible controls.
 
+Riwayah starts from Ayah's colours, type and accessibility tests. It needs its own mark, because Ayah's is the medallion that ends a verse.
+
 Riwayah should not simply duplicate Ayah's interface. Its design should accommodate the additional complexity of Hadith references, narrators, transmission chains, and scholarly assessments.
 
 ## 4.2 Main navigation
 
-Suggested primary navigation:
+First release:
 
-- Home
 - Collections
 - Search
-- Comparison
-- Isnad
-- Bookmarks
+- Notebook
+- About, with sources and review status
 
-Settings and personal study tools can be accessible through secondary navigation.
+Comparison and Isnad are added when they exist. The interface shows no empty or "coming soon" sections.
 
 ## 4.3 Home page
 
 The home page should provide:
 
-- Application introduction.
+- A link to continue reading.
 - Search field.
-- Collection shortcuts.
-- Recently viewed Hadiths.
-- Bookmarks.
-- Reading progress.
-- Links to documentation and project information.
+- The books of the collection.
+- The review status of the text.
+- A reminder to export notes, when it is due.
 
 The application should not require an account or introductory registration.
 
@@ -347,6 +394,16 @@ Translation datasets must be independently licensed and attributed.
 
 The absence of a translation must never prevent access to the original Arabic narration.
 
+## 4.6 Links between Riwayah and Ayah
+
+Where a Hadith quotes the Qur'an, Riwayah can link to that verse in Ayah. Ayah's addresses already support this: `#/2/255` opens 2:255.
+
+- Each link is recorded as reviewed data beside the Hadith. It does not change the text.
+- A quotation is shown as the Hadith source has it, even where it follows another reading than Hafs 'an Asim.
+- Riwayah stays fully usable without Ayah. If the reader is offline and has not opened Ayah before, the link may not work.
+
+Links from Ayah to Riwayah are a separate decision. Hadith must not appear as commentary on a verse without a named scholarly source.
+
 # 5. Technical Architecture
 
 ## 5.1 Architecture principles
@@ -367,41 +424,54 @@ GitHub Pages will host the static application and its legally distributable data
 
 ## 5.2 Technology stack
 
-| Component | Proposed technology |
+Riwayah uses the same technology as Ayah, so that one developer can maintain both and tested parts can be reused.
+
+| Component | Technology |
 |---|---|
 | Language | TypeScript |
-| UI | HTML and CSS |
-| Application | Vanilla TypeScript |
-| Dataset | JSON |
-| Local storage | IndexedDB |
-| Search | Custom inverted index |
-| Background tasks | Web Workers |
-| Offline support | Service Worker |
-| Visualization | SVG |
-| Hosting | GitHub Pages |
-| CI/CD | GitHub Actions |
-| Testing | Vitest and browser automation |
+| Interface | Vue 3 and Vue Router |
+| Build | Vite |
+| Styling | CSS |
+| Datasets | JSON, generated from unmodified source files |
+| Personal data | IndexedDB, used directly |
+| Small settings | localStorage |
+| Search | Scan in memory (Section 3.2) |
+| Offline support | Service worker with Workbox, through the Vite PWA plugin |
+| Testing | Vitest, Playwright and axe |
+| Hosting and CI | GitHub Pages and GitHub Actions |
 
-Prefer a lightweight implementation. A large frontend framework should only be introduced if justified by actual complexity.
+Addresses use the part after `#`, so that links work offline and on static hosting.
+
+### Reuse from Ayah
+
+Begin by copying what is useful, and adapt it:
+
+| Part of Ayah | Use in Riwayah |
+|---|---|
+| Service worker and offline status | Adapt to books of a collection |
+| Notebook, export and import | Adapt to Hadith identifiers |
+| Arabic normalization for search | Review: Hadith texts use modern spelling, not Uthmani |
+| Display settings, colours, styles | Adapt |
+| Data generation, checksums, rights tests | Adapt to the new schemas |
+| Browser test setup | Reuse |
+
+Do not create a shared library at the start. Consider one when both applications have had the same fix made twice.
 
 ## 5.3 High-level architecture
 
-GitHub Pages serves the static application and versioned datasets.
+GitHub Pages serves the static application and versioned datasets. The browser executes all application functionality locally.
 
-The browser executes all application functionality locally.
-
-Main modules:
+Modules of the first release:
 
 - Application Shell
 - Collection Browser
 - Hadith Reader
-- Search Engine
-- Comparison Engine
-- Isnad Explorer
-- Scholarly Assessment Viewer
-- Personal Workspace
-- Data Repository
-- Offline Manager
+- Search
+- Notebook
+- Data Loading
+- Offline Support
+
+Later modules: Comparison, Isnad Explorer and Assessment Viewer.
 
 ## 5.4 Data loading
 
@@ -411,14 +481,9 @@ Large collections should be divided into manageable files.
 
 Suggested structure:
 
-- Collection metadata.
-- Book metadata.
-- Chapter metadata.
-- Hadith records.
-- Narrator records.
-- Narrator relationships.
-- Hadith relationships.
-- Scholarly assessments.
+- Metadata of the collection, its books and chapters.
+- One file of Hadith records for each book.
+- Later, separate optional files for narrators, relationships and assessments.
 
 Use versioned datasets and integrity checks.
 
@@ -426,83 +491,71 @@ The application should handle missing or unavailable optional datasets gracefull
 
 ## 5.5 Offline operation
 
-Use a Service Worker to cache:
+Offline use is part of the reader from its first version, not a later addition.
 
-- Application shell.
-- Stylesheets.
-- JavaScript bundles.
-- Fonts.
-- Collection metadata.
-- User-selected Hadith datasets.
+- The service worker saves the application, its fonts and the text of the first collection.
+- "Ready to read offline" appears only when everything needed has been saved.
+- Every saved file is checked against a SHA-256 hash, so that versions never mix.
+- A new version is saved in the background, and used only when the reader loads it or closes every tab.
+- When there are several collections, the reader chooses which to save, and sees their size first.
 
-IndexedDB stores:
+## 5.6 Shared address with Ayah
 
-- Bookmarks.
-- Personal notes.
-- Reading progress.
-- Search indexes.
-- User preferences.
+If both are published under the same `github.io` account, Riwayah and Ayah share one origin. The browser then lets each read, change and delete what the other has stored, and they share one storage allowance.
 
-Offline functionality must not be represented as complete until the required collection data has actually been cached.
+- Every database, cache, localStorage key and broadcast channel begins with `riwayah`. Ayah already uses `ayah`.
+- Riwayah never lists, opens or clears storage that is not its own. In particular, it never deletes all caches.
+- The service worker is limited to Riwayah's own path.
+- Tests confirm that using and updating Riwayah leaves Ayah's data intact.
+- Names prevent accidents. They do not protect against a malicious script, so a security fault in one application exposes both. The application tells the reader this.
 
-Provide a clear indication of available offline collections.
+A separate domain would separate the two, but changing the address later would leave readers' notes behind. The address must therefore be decided before the first release (Section 19).
 
 # 6. Data Model and Schemas
 
-A consistent, versioned data schema is essential.
+A consistent, versioned data schema is essential. These examples are illustrative, not actual scholarly records. The final schemas must be defined and validated before production data is imported.
 
-Suggested entities:
+## 6.1 Identifiers and numbering
 
-## 6.1 Collection
+Editions number the same Hadiths differently. In Sahih al-Bukhari, one common numbering ends at 7563 and another at 7124, and some numbers cover two narrations. Bookmarks, notes, links and exports all depend on a stable identifier. This must be settled before any data is published.
+
+- Each Hadith has a permanent identifier, such as `bukhari:1`. It is never changed or given to another Hadith.
+- It is based on the number in one named numbering, but programs treat it as a name and never calculate with it.
+- A number that covers more than one narration gets a suffix, such as `bukhari:62.2`.
+- The numbers of other editions are stored as references, each with the name of its numbering.
+- If an entry is later split or merged, the old identifier remains and points to its successor.
+- The interface names the numbering whenever it shows a number. Search by number asks which one is meant if the results differ.
+
+## 6.2 Collection and Hadith
 
 ```json
 {
   "id": "bukhari",
-  "name": {
-    "en": "Sahih al-Bukhari",
-    "ar": "صحيح البخاري"
-  },
+  "name": { "en": "Sahih al-Bukhari", "ar": "صحيح البخاري" },
   "author": "Muhammad ibn Ismail al-Bukhari",
-  "source_edition": {
-    "publisher": null,
-    "editor": null,
-    "edition": null,
-    "year": null
-  },
-  "provenance": [],
-  "license": null
+  "identifier_numbering": "NAMED_NUMBERING",
+  "source_edition": { "publisher": null, "editor": null, "edition": null, "year": null }
 }
 ```
-
-## 6.2 Hadith
 
 ```json
 {
-  "id": "bukhari-1-1",
-  "collection_id": "bukhari",
-  "book_id": "book-1",
-  "chapter_id": "chapter-1",
-  "reference": {
-    "collection_number": "1",
-    "edition_number": null
-  },
-  "arabic": {
-    "text": "...",
-    "tashkeel_available": true
-  },
-  "translation": [],
-  "narrators": [],
-  "isnad": null,
-  "matn": null,
-  "assessments": [],
-  "relationships": [],
-  "source_record": {
-    "edition_id": null,
-    "page": null,
-    "provenance_id": null
+  "id": "bukhari:1",
+  "book": 1,
+  "chapter": 1,
+  "references": [{ "numbering": "NAMED_NUMBERING", "number": "1" }],
+  "text": "...",
+  "source_location": { "volume": null, "page": null },
+  "review": {
+    "letters": { "status": "unreviewed", "reviewed_by": null, "date": null },
+    "tashkeel": { "origin": "source_edition", "status": "unreviewed", "reviewed_by": null, "date": null }
   }
 }
 ```
+
+- `text` holds the source text with its tashkeel. The version without tashkeel is derived from it and never stored as a second original.
+- Letters and tashkeel are reviewed separately, because they can come from different sources. `origin` states whether the tashkeel is from the source edition, added by a person, or generated by a machine.
+- Translations, isnad and matn boundaries, narrators, relationships and assessments are separate datasets that refer to the identifier. Each has its own source, license and review status, and can be missing without affecting the text.
 
 ## 6.3 Narrator
 
@@ -526,7 +579,7 @@ Suggested entities:
 ```json
 {
   "id": "assessment-example",
-  "hadith_id": "bukhari-1-1",
+  "hadith_id": "bukhari:1",
   "classification": "sahih",
   "scholar": {
     "id": null,
@@ -542,10 +595,6 @@ Suggested entities:
   "provenance_id": null
 }
 ```
-
-These examples are illustrative schemas, not actual scholarly records.
-
-The final schemas should be formally defined and validated before importing production data.
 
 ## 6.5 Data provenance
 
@@ -565,13 +614,30 @@ Never merge different editions into a single apparently authoritative text witho
 
 # 7. Open-Source Resources and Data Sources
 
-Data availability and licensing are among the most important project risks.
+The text is the largest risk of the project. Ayah could begin with Tanzil, a finished and widely checked Qur'an text. No equivalent for Hadith has been identified.
 
-The underlying classical works may be public domain, but a particular digital transcription, modern edition, translation, annotation, or database can have separate rights.
+The underlying classical works may be public domain, but a particular digital transcription, modern edition, translation, annotation, or database can have separate rights. Riwayah must evaluate each resource individually.
 
-Riwayah must evaluate each resource individually.
+## 7.1 Plan for the first text
 
-## 7.1 Hadith datasets
+**Collection:** Sahih al-Bukhari. It is among the best known, several digital texts exist to compare with, and it has an old printed edition with full tashkeel.
+
+**Source edition:** the Sultaniyya, printed at Bulaq in 1311 AH. Its age suggests that the original printing is free of copyright, which must still be confirmed.
+
+**Known problem with the scans:** the scans found so far ([Internet Archive](https://archive.org/details/BukhariSultaniyaColor)) are of a modern reprint by Dar Tawq al-Najah (1422 AH), whose editor reserves rights. Prefer scans of the original printing. If only the reprint is available, establish first whether it may be used, and in any case do not copy its additions, such as the numbering and references in its outer margins.
+
+**Method,** as for the Pickthall translation in Ayah:
+
+1. Transcribe the text from the scans, including the tashkeel.
+2. Compare it with independent digital texts to find errors. These texts are used only for comparison and are not redistributed.
+3. Settle each difference by looking at the scan, never by majority. Record it.
+4. Have a qualified person review the result (Section 9.2).
+
+A machine may help to transcribe or to find differences. Its output counts as unreviewed until a person has checked it against the scan.
+
+**Pilot:** the first three books (Revelation, Belief, Knowledge), numbers 1 to 134 in the numbering that ends at 7563. That is under 2% of the collection by number. Record the hours needed and the errors found. Then decide whether to continue with the whole collection, look for help, or choose a smaller work.
+
+## 7.2 Hadith datasets
 
 ### A. Open Hadith Data — mhashim6
 
@@ -615,27 +681,22 @@ Important restriction: the English translations are sourced from Sunnah.com and 
 
 Repository: https://github.com/samt-qa/open-hadith-data
 
-This is particularly interesting for Riwayah.
+Examined on 2026-12-27, at commit `76b880b`. The findings come from the project's own documentation and files. The texts themselves were not checked.
 
-Its project documentation describes:
+Strengths:
 
-- Arabic Hadith texts.
-- Nine Books and additional collections.
-- Structured JSON.
-- Comparison against independent editions.
-- Documented source corrections.
-- Explicit provenance documentation.
+- 27 collections, including the Nine Books, as structured data.
+- Texts compared with other editions, with every correction documented.
+- Unusually open about its methods and limits.
 
-The project distinguishes between classical Hadith texts and modern editorial material, including annotations, grading and edition-specific diacritics.
+Limits:
 
-Its declared licensing model separates:
+- **Tashkeel:** the vowelled text of all Nine Books is an AI-generated draft. Every record is marked `draft`, without a reviewer.
+- **Rights:** the base texts come from files of al-Maktaba al-Shamela and Turath, whose license for publication its provenance record calls unresolved. Its CC BY 4.0 license covers the project's own work, not the work of modern editors. Its `external/` folder is not covered at all.
+- **Links between collections:** computed, not reviewed. The project estimates that about a fifth are missed.
+- **Narrator identities:** mostly automatic in several collections, with an error rate that it estimates may reach about 5% for rarer names in Musnad Ahmad.
 
-- Code: MIT.
-- Data and documentation: CC BY 4.0.
-- Classical Hadith matn: public domain.
-- Modern editorial material: subject to its own rights.
-
-**Decision:** Investigate this as a potential primary data-source candidate. Review its provenance, exact release files, licenses and verification methodology before adoption.
+**Decision:** Use for comparison and to find likely errors, not as the source of the published text. Its links and narrator data may later suggest candidates for human review. Report errors found in it to the project.
 
 ### D. LK-Hadith-Corpus
 
@@ -653,7 +714,7 @@ Its documented structure includes:
 
 **Decision:** Investigate for NLP research, comparison and structural reference. Do not assume that its translations and annotations can be redistributed without checking their licenses.
 
-## 7.2 Open Islamicate Texts Initiative (OpenITI)
+## 7.3 Open Islamicate Texts Initiative (OpenITI)
 
 Website: https://openiti.org/
 
@@ -677,7 +738,7 @@ This license permits use under its conditions, including attribution, non-commer
 
 **Decision:** Valuable for scholarly reference and possible integration if the project's licensing strategy is compatible. It should not be treated as unrestricted public-domain data.
 
-## 7.3 Sunnah.com
+## 7.4 Sunnah.com
 
 Website: https://sunnah.com/
 
@@ -689,13 +750,9 @@ However, its terms restrict scraping and mass reproduction.
 
 **Decision:** Use as a reference and verification destination. Do not scrape or redistribute its content without the necessary permission.
 
-## 7.4 Classical Arabic editions
+## 7.5 Classical Arabic editions
 
-In addition to digital datasets, Riwayah should establish a process for comparing transcriptions against authoritative printed editions.
-
-Candidate works should be evaluated collection by collection.
-
-The preferred workflow is:
+Later collections follow the same process as the first (Section 7.1), and are evaluated one by one:
 
 1. Identify a specific source edition.
 2. Record bibliographic information.
@@ -706,7 +763,7 @@ The preferred workflow is:
 
 Modern editorial introductions, footnotes, annotations, critical apparatus and scholarly grading must be evaluated separately from the underlying classical text.
 
-## 7.5 Arabic fonts
+## 7.6 Arabic fonts
 
 Potential resources:
 
@@ -718,22 +775,11 @@ The application should select fonts based on legibility, correct Arabic shaping,
 
 Verify the specific font license and package the selected font locally.
 
-## 7.6 JavaScript libraries and tools
+## 7.7 Libraries
 
-Potential resources:
+Use the libraries that Ayah uses (Section 5.2). Dexie.js, Fuse.js and Lunr.js are not needed: Ayah's notebook and search work without them, and fuzzy matching would blur the difference between exact and approximate results.
 
-- TypeScript: https://www.typescriptlang.org/
-- Dexie.js: https://dexie.org/
-- Fuse.js: https://www.fusejs.io/
-- Lunr.js: https://lunrjs.com/
-- Vitest: https://vitest.dev/
-- Playwright: https://playwright.dev/
-
-Use libraries selectively.
-
-A custom Arabic-aware search normalization layer will be required even if an existing indexing or search library is adopted.
-
-All third-party dependencies must have compatible licenses and be pinned or locked for reproducible builds.
+All third-party dependencies must have compatible licenses and be locked for reproducible builds.
 
 # 8. Data Licensing Policy
 
@@ -772,7 +818,7 @@ Every distributed dataset should include a machine-readable manifest containing:
 - Source URL or bibliographic reference.
 - License identifier.
 - Attribution text.
-- Verification status.
+- Review status of the letters and of the tashkeel.
 - Content hash.
 - Known limitations.
 
@@ -793,19 +839,32 @@ Textual integrity is a core product requirement.
 
 ## 9.2 Verification
 
-Implement:
+Automated checks:
 
-- JSON Schema validation.
-- Duplicate identifier detection.
-- Missing-reference detection.
-- Arabic Unicode validation.
-- Tashkeel consistency checks.
-- Collection and chapter integrity checks.
-- Dataset checksum verification.
-- Automated regression tests.
-- Human textual review.
+- Schema validation.
+- Duplicate and missing identifiers, including changes to published ones.
+- Missing references.
+- Valid Arabic characters and order of marks.
+- Completeness of books and chapters.
+- Checksums, and exact reproduction of the source from the generated files.
+- Existing tests from earlier corrections.
 
-Automated tests can detect structural and technical problems but cannot establish scholarly authenticity.
+Automated tests can detect structural and technical problems but cannot establish that a text is correct or authentic.
+
+### Review status
+
+| Status | Meaning |
+|---|---|
+| `unreviewed` | No person has checked it against the source edition, whatever a program has compared |
+| `sampled` | A qualified person has checked a stated sample. The size and the errors found are published |
+| `reviewed` | A qualified, named person has checked all of it against the source edition |
+
+- The application shows the status of the letters and of the tashkeel for each book.
+- The word "verified" is used only for `reviewed`.
+- Machine-generated tashkeel is always labelled as such until it is reviewed.
+- A book enters the first public release only if its letters and tashkeel are at least `sampled`. Before that, it may appear only in a preview that says the text is unreviewed.
+
+A reviewer must read vowelled classical Arabic with confidence and be used to working with Hadith texts. Finding one is part of Phase 1, because no program can replace this step.
 
 ## 9.3 Correction management
 
@@ -855,8 +914,7 @@ Requirements:
 
 - Lazy-load collection data.
 - Divide large collections into smaller files.
-- Build search indexes incrementally.
-- Perform expensive operations in Web Workers.
+- Measure search on a low-end phone before adding workers or indexes (Section 3.2).
 - Avoid loading every collection into memory.
 - Use compressed static assets.
 - Cache frequently used resources.
@@ -870,86 +928,52 @@ The core application must remain functional without any hosted backend.
 
 # 12. Development Roadmap
 
-Development should be incremental and suitable for a solo developer.
+Development should be incremental and suitable for a solo developer. Phases 1 to 3 make up the first public release.
 
-## Phase 1 — Foundation and Data Integrity
+## Phase 1 — Text Pilot
 
-Objectives:
+- Decide the open questions that block it (Section 19).
+- Define the identifiers and the schemas.
+- Find usable scans and settle their rights.
+- Transcribe and compare the first three books of Sahih al-Bukhari.
+- Find a reviewer, and have a sample reviewed.
+- Publish the method, the errors found and the hours needed.
 
-- Establish repository structure.
-- Define application architecture.
-- Define JSON schemas.
-- Establish licensing policy.
-- Investigate and select an initial Hadith source.
-- Document source provenance.
-- Implement the Arabic reader.
-- Establish textual verification procedures.
+**Decision at the end:** continue with the whole collection, or change the plan.
 
-Deliverable: A working reader for one legally reusable, documented Hadith collection.
+## Phase 2 — Offline Reader
 
-## Phase 2 — Hadith Library and Search
+May begin during Phase 1, with the pilot text.
 
-Objectives:
+- Application set up from Ayah's parts (Section 5.2).
+- Navigation by book, chapter and number.
+- Arabic display settings, light and dark themes.
+- Source and review status.
+- Offline reading, and separation from Ayah's storage.
 
-- Collection navigation.
-- Book and chapter navigation.
-- Hadith detail pages.
-- Arabic display preferences.
-- Arabic-aware search.
-- Reference navigation.
+Done when every Hadith of the pilot can be read with the network disabled, and the generated files reproduce the source exactly.
 
-Deliverable: A usable Hadith reading and search application.
+## Phase 3 — Search and Notebook
 
-## Phase 3 — Personal Study and Offline Support
+- Arabic search, with exact and normalized matches kept apart.
+- Search by reference number.
+- Bookmarks and notes, with export and import.
 
-Objectives:
+Done when search works offline at a measured, acceptable speed on a low-end phone, and an export can be restored in a new browser profile.
 
-- Bookmarks.
-- Personal notes.
-- Reading progress.
-- IndexedDB storage.
-- Data export and import.
-- Service Worker.
-- Offline dataset support.
+**First public release.** More books are added as they pass Section 9.2.
 
-Deliverable: A privacy-respecting, offline-capable study application.
+## After the first release
 
-## Phase 4 — Hadith Comparison
+Without a fixed order, each when its data is ready:
 
-Objectives:
-
-- Cross-collection navigation.
-- Related narration metadata.
-- Textual comparison.
-- Variation highlighting.
-- Relationship provenance.
-
-Deliverable: A research-oriented comparison tool.
-
-## Phase 5 — Isnad Explorer
-
-Objectives:
-
-- Narrator schema.
-- Narrator identity resolution.
-- Teacher-student relationships.
-- Transmission chain visualization.
-- Biographical references.
-
-Deliverable: An interactive transmission-chain research tool.
-
-## Phase 6 — Scholarly Assessments and Expansion
-
-Objectives:
-
-- Assessment schema.
-- Attributed scholarly grading.
-- Additional collections.
-- More translations.
-- Extended bibliographic references.
-- Improved accessibility and internationalization.
-
-Deliverable: A comprehensive Hadith research and study platform.
+- The remaining books of Sahih al-Bukhari.
+- A translation with settled rights.
+- Links to verses in Ayah (Section 4.6).
+- Interface languages.
+- A second collection, then Hadith Comparison.
+- Scholarly Assessments.
+- Isnad Explorer.
 
 # 13. Testing Strategy
 
@@ -960,17 +984,17 @@ Testing should cover:
 - Search matching.
 - Reference parsing.
 - Data schema validation.
-- Relationship classification.
+- Permanence of identifiers.
 - Local storage operations.
 
 ### Integration tests
 - Collection loading.
 - Hadith navigation.
 - Search filtering.
-- Comparison display.
-- Narrator navigation.
+- Export and import.
 - Bookmark persistence.
 - Offline data retrieval.
+- Riwayah and Ayah on the same origin, without affecting each other.
 
 ### Browser tests
 - Desktop rendering.
@@ -993,55 +1017,43 @@ Automated CI should block releases when critical data-integrity or licensing che
 
 # 14. Repository Structure
 
-Suggested initial structure:
+The structure follows Ayah's:
 
 ```text
 riwayah/
-├── .github/
-│   └── workflows/
+├── .github/workflows/
 ├── docs/
-│   ├── architecture/
-│   ├── data-sources/
-│   ├── licensing/
-│   ├── verification/
-│   └── decisions/
+│   ├── product/
+│   ├── design/
+│   └── data-sources/
 ├── public/
+│   ├── data/
+│   │   └── bukhari/
+│   │       ├── source/        # Transcription, never edited by scripts
+│   │       ├── books/         # Generated
+│   │       ├── manifest.json
+│   │       └── checksums.json # Generated
 │   ├── fonts/
-│   ├── icons/
-│   └── manifest.json
-├── data/
-│   ├── manifests/
-│   ├── collections/
-│   ├── narrators/
-│   ├── relationships/
-│   └── assessments/
+│   └── icons/
 ├── schemas/
-│   ├── collection.schema.json
-│   ├── hadith.schema.json
-│   ├── narrator.schema.json
-│   └── assessment.schema.json
+├── scripts/
+│   ├── generate-data/
+│   └── compare-sources/
 ├── src/
-│   ├── app/
-│   ├── reader/
-│   ├── collections/
-│   ├── search/
-│   ├── comparison/
-│   ├── isnad/
-│   ├── assessments/
-│   ├── workspace/
-│   ├── storage/
-│   ├── workers/
-│   └── styles/
+│   ├── components/
+│   ├── composables/
+│   ├── services/
+│   ├── stores/
+│   ├── types/
+│   └── views/
 ├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── browser/
-│   └── data/
+│   ├── data-validation/
+│   ├── e2e/
+│   └── unit/
 ├── index.html
 ├── LICENSE
 ├── README.md
-├── CONTRIBUTING.md
-├── SECURITY.md
+├── THIRD_PARTY_NOTICES.md
 └── package.json
 ```
 
@@ -1090,18 +1102,17 @@ AI-assisted textual comparison may be considered later, but it must remain optio
 
 # 17. Definition of Success
 
-Riwayah will be considered successful when users can:
+The first release succeeds when users can:
 
-1. Browse a verified, documented Hadith collection.
-2. Read original Arabic narrations.
-3. Search Arabic text with and without tashkeel.
-4. Navigate collection, book, chapter and Hadith references.
-5. Examine source provenance.
-6. Save bookmarks and notes locally.
-7. Use the application offline after downloading the required resources.
-8. Compare narrations when verified relationship data is available.
-9. Explore transmission chains when reliable narrator data is available.
-10. Download and independently reuse the application and legally distributable datasets.
+1. Read a documented Arabic text whose review status is plain to see.
+2. Navigate by book, chapter and reference number.
+3. Search the Arabic text with and without tashkeel.
+4. Examine where the text comes from and how it was checked.
+5. Keep bookmarks and notes on their device, and take them elsewhere.
+6. Do all of this offline.
+7. Download and reuse the application and the datasets that may be distributed.
+
+In the longer term, users can also read a translation, compare narrations through reviewed relationships, and explore transmission chains built on reviewed narrator data.
 
 The project should prioritize textual reliability and transparency over the number of collections available.
 
@@ -1127,6 +1138,37 @@ However, each application should retain its own domain-specific data model and s
 **Riwayah preserves and explores the transmitted Hadith literature.**
 
 Together, they provide complementary tools for accessing two important bodies of Islamic textual heritage.
+
+# 19. Decisions and Open Questions
+
+## Decisions
+
+1. The first release contains one collection, Sahih al-Bukhari, in Arabic.
+2. Its text is transcribed from the Sultaniyya edition. Existing digital texts serve only for comparison.
+3. A pilot of three books comes before the rest.
+4. Nothing is called verified until a qualified, named person has reviewed it.
+5. Riwayah uses Ayah's technology and begins with copies of its parts, not a shared library.
+6. Offline reading is part of the first reader. Export and import ship with notes.
+7. Identifiers are permanent, and separate from the numbers of editions.
+8. Comparison, the Isnad Explorer and assessments wait for reviewed data.
+9. Search begins without an index.
+
+## Open questions
+
+Before the pilot:
+
+1. Are there usable scans of the original 1311 AH printing? If not, may the scans of the reprint be used?
+2. Which numbering are the identifiers based on, and may it be used freely?
+3. Who can review the text?
+
+Before the first release:
+
+4. Is Riwayah published under the same `github.io` account as Ayah, or at a separate address?
+5. Is a sample review enough for the first release, and how large must it be?
+
+Later:
+
+6. Is there an English, Indonesian or Japanese translation that may be used, or a rights holder who would give permission?
 
 ---
 
