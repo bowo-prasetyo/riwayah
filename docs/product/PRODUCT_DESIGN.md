@@ -635,7 +635,7 @@ The underlying classical works may be public domain, but a particular digital tr
 About the first scan:
 
 - It is one PDF of 928 MB (MD5 `725b983ca6632da4dde42133e95bfc13`) with a separate PDF for each image. Many viewers show only its cover page. `Fe2192` holds parts 1 to 4, and `Fe2191` parts 5 to 9.
-- 22 images were viewed, among them the beginning and end of both volumes. That no page is missing has not been checked.
+- 23 images were viewed, among them the beginning and end of both volumes. That no page is missing has not been checked.
 - The uploader marked it as public domain. Whether the library sets conditions for its images has not been checked.
 
 About the edition:
