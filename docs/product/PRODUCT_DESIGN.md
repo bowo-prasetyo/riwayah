@@ -656,7 +656,7 @@ A machine may help to transcribe or to find differences. Its output counts as un
 
 **Pilot:** the first three books (Revelation, Belief, Knowledge), pages 6 to 39 of part 1, images `Fe2192_018` to `Fe2192_034`. These are numbers 1 to 134 in the numbering that ends at 7563, under 2% of the collection by number. Record the hours needed and the errors found. Then decide whether to continue with the whole collection, look for help, or choose a smaller work.
 
-**First trial:** the Book of Revelation, unreviewed, is in [`docs/data-sources/trial-revelation`](../data-sources/trial-revelation/README.md). No misread word was found, but about 3% of the vowel marks were wrong, mostly marks that are usual in Arabic but not printed. Comparison with digital texts found none of these, so every line needs a second, enlarged reading that checks only whether each mark is printed.
+**First trial:** the Book of Revelation, unreviewed, is in [`docs/data-sources/trial-revelation`](../data-sources/trial-revelation/README.md). No misread word was found, but about 5% of the vowel marks in the first draft were wrong (since corrected), mostly marks that are usual in Arabic but not printed. Comparison with digital texts found none of these, so every line needs a second, enlarged reading that checks only whether each mark is printed.
 
 ## 7.2 Hadith datasets
 
