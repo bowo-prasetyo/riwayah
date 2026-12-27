@@ -1,0 +1,77 @@
+# Words to look at first: page:line|word|question. "word#2" is its second occurrence in the line.
+6:8|أنّ|Shadda alone, or shadda with a fatha?
+6:8|صَلى|Is there a fatha above the ص, or a stray mark?
+6:9|وسَلم|Is there a fatha above the س, or a stray mark?
+7:1|رَأَيْتُهُ|Is there a fatha beside the hamza?
+7:1|وإنَّ|Shadda alone, or shadda with a fatha?
+7:4|إلَيْهِ|Is the kasra below the ه, or does it belong to the sign above the next line?
+7:6|فَأخَذَنِى|Is there a fatha beside the hamza?
+7:7|فَأخَذَنِى|Is there a fatha beside the hamza?
+7:8|فَأخَذَنِى|Is there a fatha beside the hamza?
+7:9|الأكْرَمُ|Is the small mark after لا a hamza, or a fatha?
+7:14|بالعِبْرَانِيَّةِ|Is there a kasra below the ب? One heavy mark stands between this word and the one before.
+7:15|فَأخْبَرَهُ|Is there a fatha beside the hamza?
+7:15|رَأَى|Is there a fatha beside the hamza?
+7:18|قالَ|Is there a fatha beside the dots of the ق?
+7:18|سَلَمةَ|Is there a fatha above the second م?
+7:19|أنّ|Shadda alone, or shadda with a fatha?
+7:21|فَأنْزَلَ|Is there a fatha beside the hamza?
+7:21|فَأنْذِرْ|Is there a fatha beside the hamza?
+8:1|فَحَمىَ|Is there a kasra below the م?
+8:5|رَأيْتُ|Is there a fatha beside the hamza?
+8:6|فأنْزَلَ|Is there a fatha above the ف, or beside the hamza?
+8:6|إنّ|Shadda alone, or shadda with a fatha?
+8:6|وَقُرْآنَهُ|Is there a fatha above the ن?
+8:6|وتَقْرَأَهُ|Is there a fatha above the و, and one beside the hamza?
+8:7|فاسْتَمِعْ|Is there a fatha above the ف?
+8:7|اِنّ|Shadda alone, or shadda with a fatha?
+8:7|اِنّ#2|Shadda alone, or shadda with a fatha?
+8:7|تَقْرَأهُ|Is there a fatha beside the hamza?
+8:8|فَاذَا|Is there a kasra below the alif?
+8:8|قَرَأهُ|Is there a fatha beside the hamza?
+8:9|قَرَاَهُ|Is there a hamza on the alif, or only a fatha?
+8:9|مُحَمدٍ|Is there a shadda above the م?
+8:9|قالَ|Is there a fatha beside the dots of the ق?
+8:10|قالَ#2|Is there a fatha beside the dots of the ق?
+8:10|قالَ#3|Is there a fatha beside the dots of the ق?
+8:11|يَلْقاهُ|Is there a fatha beside the dots of the ق?
+8:12|يَلْقاهُ|Is there a fatha beside the dots of the ق?
+8:12|كُلّ|Is there a kasra below the ل?
+8:13|قالَ|Is there a fatha beside the dots of the ق?
+8:13|قالَ#2|Is there a fatha beside the dots of the ق?
+8:14|أنّ|Shadda alone, or shadda with a fatha?
+8:14|أنّ#2|Shadda alone, or shadda with a fatha?
+8:14|أنّ#3|Shadda alone, or shadda with a fatha?
+8:15|مَادَّ|Is the mark above the د a shadda with a fatha, or a fatha alone?
+8:16|فَأتَوْهُ|Is there a fatha beside the hamza?
+8:19|يأثُِرُوا|Are both a damma above and a kasra below the ث printed?
+8:19|علىَّ|Is there a fatha above the ع or the ل?
+8:21|ضُعَفاؤهمْ|Is there a damma above the ؤ?
+8:21|ضُعَفاؤهمْ#2|Is there a damma above the ؤ?
+9:11|ضُعَفاءَهُمُ|Is there a damma above the م?
+9:12|وَكذلكَ|Does the fatha belong to the و or to the ك?
+9:14|شَيْأ|Is any tanwin printed on the last letter?
+9:14|الأَوْثانِ|Is the small mark after لا a hamza, or a fatha?
+9:16|منْكمْ|Is there a sukun above the ن, and no kasra below the م?
+9:19|فانَّ|Is there a kasra below the alif?
+9:20|لَّا|Is the shadda printed on this لا?
+9:21|شَيْأ|Is any tanwin printed on the last letter?
+9:21|سُفْيٰن|Is a small alif printed above the ي, and is the last letter unmarked?
+10:1|الكِتَابِ|Is there a fatha beside the dots of the ت?
+10:2|يخَافُهُ|Does the fatha belong to the ي or to the خ?
+10:3|وهِرَقْلَ|Is there a fatha above the و?
+10:3|أنّ|Shadda alone, or shadda with a fatha?
+10:5|إنِّى|Is there a kasra below the ن?
+10:8|هُوَ|Are the damma and fatha of this word printed?
+10:8|لَا|Is the fatha on this لا printed?
+10:8|فحَدَّثُوهُ|Does the first fatha belong to the ف or to the ح?
+10:9|كَتَبَ|Is there a fatha beside the dots of the ت?
+10:10|بِرُومِيَةَ|Do the two small marks above the end of the word belong to it, or to the sign خف?
+10:10|كِتابٌ|Is there a fatha beside the dots of the ت?
+10:10|يُوافِقُ|Is there a fatha above the و?
+10:11|فَأذِنَ|Is there a fatha beside the hamza?
+10:13|هَذَا|Are both fathas printed?
+10:13|الْابْوَابِ|Is there a fatha or a hamza on the alif after ل?
+10:13|واَيِسَ|Is there a hamza on the alif, or only a fatha?
+10:14|اِنّى|Is there a kasra below the ن?
+10:14|رَأيْتُ|Is there a fatha beside the hamza?

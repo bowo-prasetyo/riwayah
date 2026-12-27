@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revelation review sheet</title>
+<style>
+@font-face{font-family:Amiri;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#12151e);--soft:light-dark(#f0f1f6,#1d2230);--hl:light-dark(#fbe7b2,#54431a);--ink:light-dark(#1a1e2b,#e8e5dd);--mute:light-dark(#565b6e,#a7abba);--line:light-dark(#cfd1db,#3a4157);--act:light-dark(#23407e,#a9bff2);--on:light-dark(#fff,#12151e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1080px;margin:auto;padding:24px 20px}
+h1{font-size:34px;line-height:1.1;margin:0 0 10px}h2{font-size:24px;margin:44px 0 6px;scroll-margin-top:90px}
+p,li{max-width:70ch}ol{padding-left:22px}li{margin:5px 0}
+label{display:block}input,textarea{font:inherit;width:100%;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:6px;padding:9px 11px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+button,.file{font:inherit;min-height:44px;padding:8px 15px;border:1px solid var(--act);border-radius:6px;background:var(--bg);color:var(--act);cursor:pointer;display:inline-flex;align-items:center}
+button[aria-pressed=true],.main{background:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:2;background:var(--soft);border-block:1px solid var(--line)}
+.bar>div{max-width:1080px;margin:auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar strong{margin-right:auto}.bar small{flex-basis:100%;color:var(--mute)}.bar small:empty{display:none}
+article{border-top:1px solid var(--line);padding:18px 0 20px;scroll-margin-top:130px;break-inside:avoid}
+article h3{font-size:16px;margin:0 0 8px}article h3 span{color:var(--mute);font-weight:400}
+.scan{overflow-x:auto;direction:rtl}.scan img{display:block;width:100%;min-width:760px;border-radius:4px}
+.ar{direction:rtl;font:29px/2.15 Amiri,serif;margin:6px 0 2px;max-width:none}
+.ar b{font:600 14px system-ui;color:var(--mute);margin-inline:6px;unicode-bidi:isolate}
+mark{background:var(--hl);color:inherit;border-radius:4px}
+.q{margin:4px 0 12px;padding:0;list-style:none}.q bdi{font:22px/1.6 Amiri,serif;background:var(--hl);border-radius:4px;padding:0 6px;margin-right:6px}
+.act{display:flex;flex-wrap:wrap;gap:8px}.fix{display:grid;gap:10px;margin-top:12px}
+.fix textarea.c{direction:rtl;font:27px/2 Amiri,serif;min-height:130px}
+.paper{display:none}[hidden]{display:none!important}
+@media(max-width:600px){.ar{font-size:25px}.bar{position:static}}
+@media print{@page{size:A4;margin:12mm 13mm}:root{color-scheme:light;--hl:#e4e4e4}body{font-size:10.5pt;background:#fff}header,main{padding:0;max-width:none}
+.bar,.act,.fix,.who,.screen{display:none!important}.paper{display:block}article{padding:7px 0 9px;display:block!important}.scan{overflow:visible}.scan img{min-width:0}
+.ar{font-size:19px;line-height:2;margin:2px 0 0}.q{margin:0 0 3px}.q li{margin:0;max-width:none}.q bdi{font-size:15px;line-height:1.3}h1{font-size:22pt}h2{font-size:14pt;margin:14px 0 4px;break-after:avoid}article h3{font-size:10.5pt;margin-bottom:3px}
+.rule{border-bottom:1px solid #888;height:23px}mark,.q bdi{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<header>
+<h1>Does this transcription match the page?</h1>
+<p>This is the Book of Revelation from Sahih al-Bukhari (hadiths 1 to 7), in the Sultaniyya edition printed at Bulaq from 1311 AH, part 1, pages 6 to 10. An AI model transcribed it. No qualified person has checked it yet, so please don’t copy or publish the text.</p>
+<ol>
+<li><b>Compare with the scan, not with what you know.</b> The usual error so far is a vowel that is correct Arabic but not printed. If the page omits it, it should be missing here too.</li>
+<li><b>Check the letters and every vowel mark.</b> <mark>Shaded words</mark> are the most doubtful, but errors can be anywhere.</li>
+<li><b>Keep the old spelling as printed,</b> such as الحرث, الى and a final ى without dots.</li>
+<li><b>Ignore what was left out on purpose:</b> margin notes, the small signs and numbers in brackets above words, and most second vowellings marked معا. The small numbers such as <b>[3]</b> in the transcription are hadith numbers, which the edition does not print.</li>
+</ol>
+<p class="screen">Your answers are saved in this browser as you work. When you finish, or to continue on another device, choose <b>Save results</b> and send back or keep the file it creates.</p>
+<p class="paper">Tick one box for each line. If it needs correction, write the correct word or words on the rule.</p>
+<p class="paper">Name: ______________________ &nbsp; Relevant training: ______________________ &nbsp; Date: ____________</p>
+<div class="who"><label for="name">Your name<input id="name" autocomplete="name"></label><label for="training">Relevant training<input id="training"></label></div>
+</header>
+<div class="bar"><div><strong id="count" role="status"></strong>
+<button id="next" class="main">Next unchecked line</button><button id="only" aria-pressed="false">Only shaded</button>
+<button id="save">Save results</button><button id="copy">Copy results</button><button id="open">Open saved file</button><input id="file" type="file" accept=".json,application/json" hidden>
+<small id="msg" role="status"></small></div></div>
+<main id="list"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),KEY='riwayah-review-revelation-'+D.version
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const labels={match:'Matches the scan',fix:'Needs correction',unsure:'Can’t tell'}
+let S={name:'',training:'',lines:{}}
+const clean=o=>{const r={name:String(o?.name??''),training:String(o?.training??''),lines:{}};for(const l of D.lines){const x=o?.lines?.[l.id];if(x&&typeof x==='object')r.lines[l.id]={status:Object.hasOwn(labels,x.status)?x.status:'',text:typeof x.text==='string'?x.text:l.text,note:String(x.note??''),date:String(x.date??'')}}return r}
+const say=t=>$('msg').textContent=t
+try{const t=localStorage.getItem(KEY);if(t)S=clean(JSON.parse(t))}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{say('This browser can’t save your answers. Choose Save results before you close the page.')}}
+const html=l=>{const seen={};return l.text.split(' ').map(w=>{const n=/^\{(\d+)\}$/.exec(w);if(n)return `<b>[${n[1]}]</b>`;seen[w]=(seen[w]||0)+1;return l.doubts.some(d=>d.word===w&&d.n===seen[w])?`<mark>${esc(w)}</mark>`:esc(w)}).join(' ')}
+let page=0
+$('list').innerHTML=D.lines.map(l=>{const [p,n]=l.id.split(':'),k=l.id.replace(':','-'),h=p!==page?`<h2 id="page-${p}">Page ${p}</h2>`:'';page=p
+return h+`<article id="l${k}" data-id="${l.id}" data-d="${l.doubts.length}"><h3>Page ${p}, line ${n} <span id="s${k}"></span></h3><div class="scan"><img src="${l.img}" alt="Scan of page ${p}, line ${n}"></div><p class="ar" lang="ar">${html(l)}</p>`+
+(l.doubts.length?`<ul class="q">${l.doubts.map(d=>`<li><bdi lang="ar">${esc(d.word)}</bdi>${d.n>1||l.doubts.some(e=>e!==d&&e.word===d.word)?`(${['first','second','third'][d.n-1]}) `:''}${esc(d.q)}</li>`).join('')}</ul>`:'')+
+`<div class="act" role="group" aria-label="Page ${p}, line ${n}">${Object.entries(labels).map(([s,t])=>`<button data-s="${s}">${t}</button>`).join('')}</div><div class="fix" hidden><label for="t${k}">Correct the line<textarea class="c" id="t${k}" lang="ar" spellcheck="false"></textarea></label><label for="n${k}">Comment (optional)<input id="n${k}"></label></div><div class="paper">☐ Matches the scan &nbsp;&nbsp; ☐ Needs correction &nbsp;&nbsp; ☐ Can’t tell<div class="rule"></div></div></article>`}).join('')
+const arts=[...document.querySelectorAll('article')],line=Object.fromEntries(D.lines.map(l=>[l.id,l]))
+const done=()=>D.lines.filter(l=>S.lines[l.id]?.status).length
+const count=()=>$('count').textContent=`${done()} of ${D.lines.length} lines checked`
+const show=a=>{const id=a.dataset.id,x=S.lines[id],st=x?.status||'';for(const b of a.querySelectorAll('.act button'))b.setAttribute('aria-pressed',b.dataset.s===st);a.querySelector('.fix').hidden=!st||st==='match';a.querySelector('h3 span').textContent=st?'· '+labels[st]:'';const t=a.querySelector('textarea'),c=a.querySelector('.fix input');t.value=x?.text??line[id].text;c.value=x?.note??''}
+const all=()=>{$('name').value=S.name;$('training').value=S.training;arts.forEach(show);count()}
+const today=()=>{const d=new Date;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.act button');if(!b)return;const a=b.closest('article'),id=a.dataset.id,x=S.lines[id]??={status:'',text:line[id].text,note:'',date:''};x.status=x.status===b.dataset.s?'':b.dataset.s;x.date=today();show(a);count();keep()})
+$('list').addEventListener('input',e=>{const a=e.target.closest('article'),x=S.lines[a.dataset.id];if(!x)return;x[e.target.tagName==='TEXTAREA'?'text':'note']=e.target.value;x.date=today();keep()})
+for(const i of ['name','training'])$(i).addEventListener('input',e=>{S[i]=e.target.value;keep()})
+const visible=()=>arts.filter(a=>!a.hidden)
+$('next').onclick=()=>{const a=visible().find(a=>!S.lines[a.dataset.id]?.status);if(a){a.scrollIntoView({block:'start'});a.querySelector('.act button').focus({preventScroll:true});say('')}else say('Every line shown here is checked.')}
+$('only').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);arts.forEach(a=>a.hidden=on&&a.dataset.d==='0')}
+const out=()=>{const lines={};for(const l of D.lines){const x=S.lines[l.id];if(x?.status)lines[l.id]={status:x.status,...(x.status!=='match'&&{text:x.text,note:x.note}),date:x.date}}return JSON.stringify({sheet:'revelation',version:D.version,name:S.name,training:S.training,checked:done(),total:D.lines.length,lines},null,1)}
+$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([out()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=`revelation-review-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);say('The results file was sent to your downloads. If it isn’t there, use Copy results.')}
+$('copy').onclick=async()=>{const t=out();try{await navigator.clipboard.writeText(t);say('Results copied. Paste them into an email.')}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();say(ok?'Results copied. Paste them into an email.':'Copying was blocked. Use Save results.')}}
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.sheet!=='revelation'||o.version!==D.version){say('That file isn’t from this version of the review sheet. Nothing was changed.');return}const n=clean(o);S={name:n.name||S.name,training:n.training||S.training,lines:{...S.lines,...n.lines}};all();keep();say('Saved results opened. Where a line had two answers, the file’s answer was used.')}catch{say('That file couldn’t be read. Nothing was changed.')}}
+all()
+}</script></body></html>

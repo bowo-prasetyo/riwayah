@@ -63,3 +63,7 @@ With Node.js 22.18 or later, in this folder: `node compare.ts <file>`. The digit
 - `vowels/bukhari.jsonl` from `samt-qa/open-hadith-data`, commit `76b880b`
 
 The first draft, made before any comparison, is in the Git history (commit `c45691f`).
+
+## Review
+
+The transcription is ready for a qualified reviewer. The [review sheet](review/README.md) shows each line beside the scan.
