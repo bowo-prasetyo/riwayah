@@ -622,9 +622,28 @@ The underlying classical works may be public domain, but a particular digital tr
 
 **Collection:** Sahih al-Bukhari. It is among the best known, several digital texts exist to compare with, and it has an old printed edition with full tashkeel.
 
-**Source edition:** the Sultaniyya, printed at Bulaq in 1311 AH. Its age suggests that the original printing is free of copyright, which must still be confirmed.
+**Source edition:** the Sultaniyya, ordered in 1311 AH and printed at Bulaq from 1311 to 1313 AH. Its age suggests that the original printing is free of copyright, which must still be confirmed.
 
-**Known problem with the scans:** the scans found so far ([Internet Archive](https://archive.org/details/BukhariSultaniyaColor)) are of a modern reprint by Dar Tawq al-Najah (1422 AH), whose editor reserves rights. Prefer scans of the original printing. If only the reprint is available, establish first whether it may be used, and in any case do not copy its additions, such as the numbering and references in its outer margins.
+**Scans,** examined on 2026-12-27:
+
+| Scan | What it is | Use |
+|---|---|---|
+| [Internet Archive, `20200923_20200923_0939`](https://archive.org/details/20200923_20200923_0939) | An original copy, with stamps of the Millet Library in Istanbul (Feyzullah 2191 and 2192). Part 5 is dated 1312 AH. In colour, 855 images, mostly of two pages, about 1850 × 1370 pixels each | Source for the transcription |
+| [Internet Archive, `BukhariSultanya`](https://archive.org/details/BukhariSultanya), also on Wikimedia Commons as "Bukhari 01.pdf" and so on | Black and white, coarse. Commons says that it has an introduction by Ahmad Shakir, so it comes from a later reproduction | Second look where the first scan is unclear |
+| [Internet Archive, `BukhariSultaniyaColor`](https://archive.org/details/BukhariSultaniyaColor) | The reprint by Dar Tawq al-Najah (1422 AH), whose editor reserves rights | Do not copy its additions, such as the numbering and references in its outer margins |
+
+About the first scan:
+
+- It is one PDF of 928 MB (MD5 `725b983ca6632da4dde42133e95bfc13`) with a separate PDF for each image. Many viewers show only its cover page. `Fe2192` holds parts 1 to 4, and `Fe2191` parts 5 to 9.
+- 22 images were viewed, among them the beginning and end of both volumes. That no page is missing has not been checked.
+- The uploader marked it as public domain. Whether the library sets conditions for its images has not been checked.
+
+About the edition:
+
+- **Errors:** part 1 begins with a table of errors and corrections from the scholars of al-Azhar, by part, page and line. Entries marked ص were already corrected in this printing. Seven entries concern the pilot. Record each as a documented correction (Section 9.3).
+- **Tashkeel:** it is extensive but not complete. Common words and formulas, such as حدثنا and صلى الله عليه وسلم, are often left without it. Transcribe what is printed, and do not fill the gaps silently.
+- **Variants:** signs above the words and notes in the margins record the readings of different transmitters. The first release may leave them out, if the application says so.
+- **Numbering:** the edition prints no Hadith numbers, so they come from elsewhere (Section 6.1).
 
 **Method,** as for the Pickthall translation in Ayah:
 
@@ -635,7 +654,7 @@ The underlying classical works may be public domain, but a particular digital tr
 
 A machine may help to transcribe or to find differences. Its output counts as unreviewed until a person has checked it against the scan.
 
-**Pilot:** the first three books (Revelation, Belief, Knowledge), numbers 1 to 134 in the numbering that ends at 7563. That is under 2% of the collection by number. Record the hours needed and the errors found. Then decide whether to continue with the whole collection, look for help, or choose a smaller work.
+**Pilot:** the first three books (Revelation, Belief, Knowledge), pages 6 to 39 of part 1, images `Fe2192_018` to `Fe2192_034`. These are numbers 1 to 134 in the numbering that ends at 7563, under 2% of the collection by number. Record the hours needed and the errors found. Then decide whether to continue with the whole collection, look for help, or choose a smaller work.
 
 ## 7.2 Hadith datasets
 
@@ -934,7 +953,7 @@ Development should be incremental and suitable for a solo developer. Phases 1 to
 
 - Decide the open questions that block it (Section 19).
 - Define the identifiers and the schemas.
-- Find usable scans and settle their rights.
+- Settle the rights to the scans, and check that they are complete.
 - Transcribe and compare the first three books of Sahih al-Bukhari.
 - Find a reviewer, and have a sample reviewed.
 - Publish the method, the errors found and the hours needed.
@@ -1157,7 +1176,7 @@ Together, they provide complementary tools for accessing two important bodies of
 
 Before the pilot:
 
-1. Are there usable scans of the original 1311 AH printing? If not, may the scans of the reprint be used?
+1. Does the Millet Library, or the body that publishes its images, set conditions for using the scans (Section 7.1)?
 2. Which numbering are the identifiers based on, and may it be used freely?
 3. Who can review the text?
 
